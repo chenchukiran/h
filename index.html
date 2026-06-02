@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  Hospital Management</title>
+    <meta name="description" content="Manage OPD, IPD, EMR, Billing, Pharmacy, LIS, and Patient Records with India's leading cloud-based Hospital Management Software. Fully ABDM and NABH compliant.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ======================================================
+         PAGE LOADER
+         ====================================================== -->
+    <div id="page-loader" class="page-loader">
+        <div class="loader-inner">
+            <div class="loader-logo">
+                
+                <img src="logo.webp" alt="STACKLY ERP Logo" class="logo-img">
+            </div>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar"></div>
+            </div>
+            <p class="loader-text">Initializing Hospital ERP…</p>
+        </div>
+    </div>
+
+    <!-- ======================================================
+         1. NAVIGATION
+         ====================================================== -->
+    <header class="header-nav" id="top">
+        <div class="container">
+            <div class="nav-wrapper">
+               <a href="index.html" class="logo">
+    <img src="logo.webp" alt="STACKLY ERP Logo" class="logo-img">
+</a>
+                <nav class="nav-links-container" id="nav-links">
+                    <a href="404.html" class="nav-link">Problems</a>
+                    <a href="404.html" class="nav-link">ROI Calculator</a>
+                    <a href="404.html" class="nav-link">ERP Modules</a>
+                    <a href="404.html" class="nav-link">Compliance</a>
+                    <a href="404.html" class="nav-link">Why Us</a>
+                    <a href="404.html" class="nav-link">FAQs</a>
+
+                    <div class="nav-actions">
+                        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle visual theme"></button>
+                        <a href="404.html" class="btn btn-outline nav-btn">Pricing Plans</a>
+                        <a href="404.html" class="btn btn-primary nav-btn">Start Free Trial</a>
+                    </div>
+                </nav>
+
+                <button id="hamburger-menu" class="hamburger" aria-label="Open mobile menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================
+         2. HERO SECTION
+         ====================================================== -->
+    <section class="hero-section" id="hero">
+        <div class="hero-bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-grid">
+
+                <!-- Left Content -->
+                <div class="hero-content reveal">
+                    <div class="badge">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        India's #1 Hospital SaaS Platform
+                    </div>
+                    <h1>
+                        Every Department.<br>
+                        One Patient Record.<br>
+                        <span class="gradient-text">Zero Paperwork.</span><br>
+                        <span class="typing-animation" id="typing-text"></span>
+                    </h1>
+                    <p class="hero-sub">
+                        Simplify OPD consulting, IPD bed allocations, E-prescriptions, pharmacy inventories, laboratory diagnostics, and claim billing with our fast, cloud-based HMIS dashboard. Fully NABH ready.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="404.html" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Launch Live Demo
+                        </a>
+                        <a href="404.html" class="btn btn-outline">View Pricing</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-num">1,000+</div>
+                            <div class="stat-lbl">Hospitals & Clinics</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">40%</div>
+                            <div class="stat-lbl">Less Billing Leakage</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">24×7</div>
+                            <div class="stat-lbl">Active SLA Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Form + Hero Image -->
+                <div class="hero-right reveal reveal-delay-2">
+                    <!-- Hero Hospital Image -->
+                    <div class="hero-img-wrap">
+                        <img src="images/hero.webp" alt="Modern hospital building managed by Dataoxy ERP" class="hero-img" loading="eager" width="900" height="600">
+                        <div class="hero-img-badge">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            NABH Compliant
+                        </div>
+                    </div>
+
+                    <!-- Trial Form -->
+                    <div class="glass-panel hero-form-panel" id="trial-form">
+                        <h2 class="form-title">Start 7-Day Free Trial</h2>
+                        <p class="form-sub">Experience the complete ERP suite in just 2 minutes.</p>
+
+                        <form id="lead-form" onsubmit="handleFormSubmit(event)">
+                            <div class="form-group">
+                                <label for="lead-name">Full Name *</label>
+                                <input type="text" id="lead-name" class="form-control" placeholder="e.g. Dr. Harpreet Singh" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="lead-email">Email *</label>
+                                    <input type="email" id="lead-email" class="form-control" placeholder="doctor@hospital.in" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lead-phone">Mobile *</label>
+                                    <input type="tel" id="lead-phone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="lead-hospital">Hospital Name *</label>
+                                    <input type="text" id="lead-hospital" class="form-control" placeholder="e.g. Apollo Diagnostics" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lead-beds">Beds Category *</label>
+                                    <select id="lead-beds" class="form-control" required>
+                                        <option value="" disabled selected>Select size…</option>
+                                        <option value="clinic">OPD / Clinic</option>
+                                        <option value="small">Under 25 Beds</option>
+                                        <option value="medium">25–75 Beds</option>
+                                        <option value="large">75–200 Beds</option>
+                                        <option value="corporate">200+ Beds</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" id="lead-terms" class="form-check-input" required>
+                                <label for="lead-terms">I agree to Dataoxy's <a href="#">Privacy Policy</a> and <a href="#">Terms & Conditions</a>.</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width:100%;">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                Activate My Free Trial
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         3. TRUST STRIP
+         ====================================================== -->
+    <div class="trust-strip">
+        <div class="container">
+            <div class="trust-flex">
+                <div class="trust-item reveal">
+                    <div class="trust-item-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div class="trust-item-text">
+                        <h4>100% Cloud-Native</h4>
+                        <p>No heavy server setup</p>
+                    </div>
+                </div>
+                <div class="trust-item reveal reveal-delay-1">
+                    <div class="trust-item-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <div class="trust-item-text">
+                        <h4>Role-Based Access</h4>
+                        <p>Doctor, nurse & admin security</p>
+                    </div>
+                </div>
+                <div class="trust-item reveal reveal-delay-2">
+                    <div class="trust-item-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <div class="trust-item-text">
+                        <h4>Real-Time Analytics</h4>
+                        <p>MIS reports & collection metrics</p>
+                    </div>
+                </div>
+                <div class="trust-item reveal reveal-delay-3">
+                    <div class="trust-item-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div class="trust-item-text">
+                        <h4>Paperless Workflows</h4>
+                        <p>End-to-end digital consult-to-billing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================
+         4. DASHBOARD PREVIEW SECTION
+         ====================================================== -->
+    <section class="preview-section">
+        <div class="container">
+            <div class="preview-grid">
+                <div class="preview-content reveal">
+                    <div class="badge">Live Dashboard</div>
+                    <h2>All Departments, One Unified Dashboard</h2>
+                    <p>Get a bird's-eye view of your entire hospital — OPD queues, IPD bed status, pending lab reports, pharmacy inventory, and billing — all in a single, real-time screen.</p>
+                    <ul class="feature-list">
+                        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Live OPD queue & token management</li>
+                        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Visual ward maps & bed availability</li>
+                        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Daily MIS reports auto-generated</li>
+                        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Role-based access for every staff</li>
+                    </ul>
+                    <a href="404.html" class="btn btn-primary" style="margin-top:10px;">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Open Interactive Demo
+                    </a>
+                </div>
+                <div class="preview-img-wrap reveal reveal-delay-2">
+                    <img src="images/dashboard.webp" alt="Dataoxy Hospital ERP dashboard interface" loading="lazy" width="800" height="540">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         5. PROBLEM SECTION
+         ====================================================== -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Clinical Diagnostics</div>
+                <h2>Why Indian Hospitals Lose Revenue & Control Daily</h2>
+                <p>Legacy systems and paper trails introduce billing leakages, administrative confusion, and clinical compliance errors that compromise operational success.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="glass-panel problem-card reveal">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h3>Billing Leakages on Discharges</h3>
+                    <p>Wards, consumables, and laboratory orders are rendered but missed at the billing desk. Average leakage: ₹80,000 to ₹3,00,000 monthly.</p>
+                    <span class="problem-metric">₹3L/Mo. Lost Avg</span>
+                </div>
+
+                <div class="glass-panel problem-card reveal reveal-delay-1">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>OPD Records Separated from IPD</h3>
+                    <p>Clinical histories are collected multiple times because outpatient profiles fail to link seamlessly during patient admission to wards.</p>
+                    <span class="problem-metric">Wasted Clinical Time</span>
+                </div>
+
+                <div class="glass-panel problem-card reveal reveal-delay-2">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <h3>NABH Audit Preparation Stress</h3>
+                    <p>Staff spends weeks parsing manual registry files to generate audit logs. Dataoxy maintains a certified, automatic digital audit trail 24/7.</p>
+                    <span class="problem-metric">Accreditation Risk</span>
+                </div>
+            </div>
+
+            <!-- Team Image -->
+            <div class="team-img-section reveal">
+                <img src="images/team.webp" alt="Hospital medical team using Dataoxy ERP software" loading="lazy" width="800" height="500">
+                <div class="team-img-overlay">
+                    <div class="team-img-stat">
+                        <div class="stat-num">98%</div>
+                        <div class="stat-lbl">Customer Satisfaction</div>
+                    </div>
+                    <div class="team-img-stat">
+                        <div class="stat-num">14 Days</div>
+                        <div class="stat-lbl">Average Go-Live Time</div>
+                    </div>
+                    <div class="team-img-stat">
+                        <div class="stat-num">24×7</div>
+                        <div class="stat-lbl">Support SLA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         6. ROI CALCULATOR
+         ====================================================== -->
+    <section class="roi-section" id="roi">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">ROI Engine</div>
+                <h2>Calculate Your Annual Revenue Gain</h2>
+                <p>Adjust the filters to see dynamic estimates of the operational time and billing recovery you will achieve with Dataoxy ERP.</p>
+            </div>
+
+            <div class="roi-container reveal">
+                <div class="roi-sliders">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Number of Active Beds</span>
+                            <span class="slider-value" id="bed-val">50</span>
+                        </div>
+                        <input type="range" id="roi-beds" class="roi-range" min="10" max="500" value="50" step="5">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">OPD Visits per Day</span>
+                            <span class="slider-value" id="opd-val">120</span>
+                        </div>
+                        <input type="range" id="roi-opd" class="roi-range" min="10" max="1000" value="120" step="10">
+                    </div>
+                </div>
+
+                <div class="glass-panel roi-results">
+                    <div class="roi-metric-grid">
+                        <div class="roi-metric-box">
+                            <div class="roi-val" id="metric-leakage">₹0</div>
+                            <div class="roi-lbl">Recovered Leakage/Yr</div>
+                        </div>
+                        <div class="roi-metric-box">
+                            <div class="roi-val" id="metric-hours">0</div>
+                            <div class="roi-lbl">Admin Hours Saved/Mo</div>
+                        </div>
+                        <div class="roi-metric-box">
+                            <div class="roi-val" id="metric-claims">0</div>
+                            <div class="roi-lbl">Claims Approved Faster</div>
+                        </div>
+                    </div>
+                    <div class="roi-summary-box">
+                        <h4>Total Annual Financial Gain</h4>
+                        <div class="large-val gradient-text" id="metric-total">₹0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         7. MODULES SECTION
+         ====================================================== -->
+    <section class="modules-section" id="modules">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">ERP Modules</div>
+                <h2>A Unified Platform for All Departments</h2>
+                <p>Everything is integrated. Financial operations, clinical diagnostics, and administrative flows share one secure database.</p>
+            </div>
+
+            <div class="modules-tabs reveal">
+                <button class="tab-btn active" onclick="filterModules('all', this)">All Modules</button>
+                <button class="tab-btn" onclick="filterModules('clinical', this)">Clinical Suite</button>
+                <button class="tab-btn" onclick="filterModules('financial', this)">Billing & Stores</button>
+                <button class="tab-btn" onclick="filterModules('operations', this)">Operations</button>
+            </div>
+
+            <div class="modules-grid">
+
+                <div class="glass-panel module-card reveal" data-category="clinical">
+                    <div class="module-img-wrap">
+                        <img src="images/hero.webp" alt="OPD registration module" loading="lazy" width="400" height="220">
+                    </div>
+                    <div class="module-card-body">
+                        <div class="module-icon">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        </div>
+                        <h3>OPD Registration</h3>
+                        <p>Fast demographics logging, barcode cards, queue scheduling, and patient record retrieval under 10 seconds.</p>
+                        <span class="module-tag">Clinical Suite</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel module-card reveal reveal-delay-1" data-category="clinical">
+                    <div class="module-img-wrap">
+                        <img src="images/team.webp" alt="IPD bed management" loading="lazy" width="400" height="220">
+                    </div>
+                    <div class="module-card-body">
+                        <div class="module-icon">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <h3>IPD & Bed Management</h3>
+                        <p>Real-time visual ward maps, admission listings, bed transfers, doctor charts, and digital discharge summaries.</p>
+                        <span class="module-tag">Clinical Suite</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel module-card reveal reveal-delay-2" data-category="clinical">
+                    <div class="module-img-wrap">
+                        <img src="images/compliance.webp" alt="EMR E-prescriptions" loading="lazy" width="400" height="220">
+                    </div>
+                    <div class="module-card-body">
+                        <div class="module-icon">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>EMR & E-Prescriptions</h3>
+                        <p>Complete clinical case sheets, diagnosis coding, auto-complete prescriptions, and pharmacy delivery alerts.</p>
+                        <span class="module-tag">Clinical Suite</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel module-card reveal" data-category="financial">
+                    <div class="module-img-wrap">
+                        <img src="images/dashboard.webp" alt="GST billing module" loading="lazy" width="400" height="220">
+                    </div>
+                    <div class="module-card-body">
+                        <div class="module-icon">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        </div>
+                        <h3>Smart GST Billing</h3>
+                        <p>Auto charge calculation from wards, insurance pre-auth validation, instant receipt prints, and multi-tier collections.</p>
+                        <span class="module-tag">Billing & Stores</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel module-card reveal reveal-delay-1" data-category="financial">
+                    <div class="module-img-wrap">
+                        <img src="images/pharmacy.webp" alt="Pharmacy stock management" loading="lazy" width="400" height="220">
+                    </div>
+                    <div class="module-card-body">
+                        <div class="module-icon">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3>Pharmacy & Stocks</h3>
+                        <p>Dynamic batches, auto re-order thresholds, near-expiry flags, direct sales billings, and supplier credit accounts.</p>
+                        <span class="module-tag">Billing & Stores</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel module-card reveal reveal-delay-2" data-category="operations">
+                    <div class="module-img-wrap">
+                        <img src="images/lab.webp" alt="Laboratory LIS module" loading="lazy" width="400" height="220">
+                    </div>
+                    <div class="module-card-body">
+                        <div class="module-icon">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        </div>
+                        <h3>Laboratory (LIS)</h3>
+                        <p>Direct analyser interfaces, clinical verification, automatic reporting templates, and smart client SMS notifications.</p>
+                        <span class="module-tag">Operations</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         8. COMPLIANCE SECTION
+         ====================================================== -->
+    <section class="compliance-section" id="compliance">
+        <div class="container">
+            <div class="compliance-inner">
+                <div class="compliance-img-col reveal">
+                    <img src="images/compliance.webp" alt="NABH ABDM compliance certifications for hospital ERP" loading="lazy" width="700" height="500">
+                </div>
+                <div class="compliance-text-col reveal reveal-delay-1">
+                    <div class="badge">Compliance Standards</div>
+                    <h2>Empaneled Compliance & Interoperability</h2>
+                    <p>Avoid legal fines and audit stress. Dataoxy supports ABDM certifications, NABH rules, and modern personal data guidelines out of the box.</p>
+
+                    <div class="compliance-cards-stack">
+                        <div class="glass-panel compliance-card">
+                            <div class="comp-header">
+                                <div class="comp-header-icon">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                </div>
+                                <span class="comp-badge">NABH Compliant</span>
+                            </div>
+                            <h3>NABH Audit Logs Trail</h3>
+                            <p>Electronic tracking for user logins, prescription changes, billing alterations, and stock updates — always audit-ready.</p>
+                        </div>
+
+                        <div class="glass-panel compliance-card">
+                            <div class="comp-header">
+                                <div class="comp-header-icon">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </div>
+                                <span class="comp-badge">ABDM Certified</span>
+                            </div>
+                            <h3>ABHA / ABDM Integration</h3>
+                            <p>Link national Ayushman Bharat Health Accounts, share electronic clinical histories, and check patient registrations instantly.</p>
+                        </div>
+
+                        <div class="glass-panel compliance-card">
+                            <div class="comp-header">
+                                <div class="comp-header-icon">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                </div>
+                                <span class="comp-badge">DPDPA Safe</span>
+                            </div>
+                            <h3>DPDPA 2023 Guidelines</h3>
+                            <p>Privacy standards with explicit medical logs, active user session boundaries, and patient credentials encryption.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         9. COMPARISON + TESTIMONIALS
+         ====================================================== -->
+    <section class="comparison-section" id="compare">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Matrix Comparison</div>
+                <h2>Why Hospitals Prefer Dataoxy</h2>
+                <p>Compare the speed, cost, and safety of our modern SaaS against typical legacy systems.</p>
+            </div>
+
+            <div class="compare-scroller reveal">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Performance Attributes</th>
+                            <th class="dataoxy-cell">Dataoxy SaaS</th>
+                            <th>On-Premise Legacy</th>
+                            <th>Basic HMS Systems</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Setup Duration (Go-Live)</td>
+                            <td class="dataoxy-cell"><span class="cell-check">✓ Under 14 Days</span></td>
+                            <td><span class="cell-cross">✗ 4 to 8 Months</span></td>
+                            <td><span class="cell-cross">✗ 2 to 3 Months</span></td>
+                        </tr>
+                        <tr>
+                            <td>Server Hardware Costs</td>
+                            <td class="dataoxy-cell"><span class="cell-check">✓ ₹0 (Cloud Native)</span></td>
+                            <td><span class="cell-cross">✗ ₹5L to ₹15L Setup</span></td>
+                            <td><span class="cell-cross">✗ Local Desktop Servers</span></td>
+                        </tr>
+                        <tr>
+                            <td>Auto-Documentation for NABH</td>
+                            <td class="dataoxy-cell"><span class="cell-check">✓ Enabled Built-in</span></td>
+                            <td><span class="cell-cross">✗ Manual Compilation</span></td>
+                            <td><span class="cell-cross">✗ Missing Trails</span></td>
+                        </tr>
+                        <tr>
+                            <td>Updates & System Backups</td>
+                            <td class="dataoxy-cell"><span class="cell-check">✓ Auto Daily (Cloud)</span></td>
+                            <td><span class="cell-cross">✗ Manual Iterations</span></td>
+                            <td><span class="cell-cross">✗ High Loss Vulnerability</span></td>
+                        </tr>
+                        <tr>
+                            <td>Billing Modules Customizer</td>
+                            <td class="dataoxy-cell"><span class="cell-check">✓ Yes (Dynamic HSN/TPA)</span></td>
+                            <td><span class="cell-check">✓ Yes</span></td>
+                            <td><span class="cell-cross">✗ Static GST Settings</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="testimonials-row reveal">
+                <div class="carousel-container">
+                    <div class="carousel-slide active">
+                        <p class="slide-quote">"Our outpatient queues used to take upwards of 2 hours during rush schedules. Now, consult sheets synchronize instantly to the pharmacy and GST billing desks, completely eliminating discharge leakages."</p>
+                        <div class="slide-author">
+                            <div class="author-avatar">AK</div>
+                            <div class="author-meta">
+                                <div class="author-name">Dr. Anil Kumar</div>
+                                <div class="author-role">Medical Director, Sunrise Multi-specialty, Bhopal</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <p class="slide-quote">"Auditing manual registers before NABH inspections was a nightmare. Moving to Dataoxy simplified clinical documentation completely. Logs build automatically as nurses and doctors complete their templates."</p>
+                        <div class="slide-author">
+                            <div class="author-avatar">SR</div>
+                            <div class="author-meta">
+                                <div class="author-name">Suman Rao</div>
+                                <div class="author-role">Chief Administrator, Healing Touch Clinic, Pune</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <p class="slide-quote">"The pharmacy and LIS integration is outstanding. We've reduced medicine wastage by 30% thanks to the auto re-order system, and lab TAT improved by nearly 40%. Worth every rupee."</p>
+                        <div class="slide-author">
+                            <div class="author-avatar">PG</div>
+                            <div class="author-meta">
+                                <div class="author-name">Dr. Priya Gupta</div>
+                                <div class="author-role">CEO, MedCare Hospital Group, Jaipur</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="carousel-dots" class="carousel-nav"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================================================
+         10. FAQs
+         ====================================================== -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">FAQs Desk</div>
+                <h2>Frequently Asked Questions</h2>
+                <p>Common answers regarding configuration, migration tools, and trial security details.</p>
+            </div>
+
+            <div class="faq-grid reveal">
+                <div class="faq-item">
+                    <button class="faq-header">
+                        How quickly can our hospital go live with Dataoxy ERP?
+                        <span class="faq-chevron">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Most outpatient clinics go live within 3 days, and larger 100-bed hospitals complete entire setup (including custom pharmacy sheets, billing structures, patient registries, and staff permissions) under 14 days. Our experts coordinate migrations free of cost.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header">
+                        Can we import existing records from old systems or spreadsheets?
+                        <span class="faq-chevron">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes. Dataoxy has custom import utilities that parse spreadsheets and legacy databases (e.g. Visual Health, Ezovion, Easycare). We securely move histories, doctor profiles, and historical inventories without billing downtime.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header">
+                        Does the system work offline if our internet drops?
+                        <span class="faq-chevron">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes. Dataoxy includes an offline clinical buffering module. Doctors can continue charting prescriptions and saving consult diagnostics locally. Data synchronizes back securely once connections are re-established.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header">
+                        Is patient data secure and HIPAA/DPDPA compliant?
+                        <span class="faq-chevron">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Absolutely. All patient data is encrypted at rest (AES-256) and in transit (TLS 1.3). We are fully DPDPA 2023 compliant, with role-based access controls ensuring that staff only sees the data relevant to their function.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         11. CTA SECTION
+         ====================================================== -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-inner reveal">
+                <div class="badge">Get Started Today</div>
+                <h2>Ready to Transform Your Hospital?</h2>
+                <p>Join 1,000+ hospitals across India already using Dataoxy ERP to reduce costs, eliminate leakages, and deliver better patient care.</p>
+                <div class="cta-buttons">
+                    <a href="404.html" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        Start 7-Day Free Trial
+                    </a>
+                    <a href="404.html" class="btn btn-wa" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        WhatsApp Demo Request
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================
+         12. PREMIUM FOOTER
+         ====================================================== -->
+    <footer class="footer">
+        <div class="footer-top-bar"></div>
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <a href="index.html" class="logo footer-logo">
+                        <img src="logo.webp" alt="STACKLY ERP Logo" class="logo-img">
+                    </a>
+                    <p class="footer-desc">Modern cloud Hospital Information Management System tailored to optimize revenues, clinical records, and NABH compliance for Indian healthcare facilities.</p>
+                    <div class="social-links">
+                        <a href="404.html" class="social-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="404.html" class="social-icon" aria-label="Twitter/X">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="404.html" class="social-icon" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="404.html" class="social-icon" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.92 11.92 0 0 0 5.77 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.41zM12.08 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.87 9.87 0 1 1 8.38 4.64zm5.43-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.13 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35z"/>
+    </svg>
+</a>
+                    </div>
+                </div>
+
+                <!-- Core Modules -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Core Modules</h4>
+                    <ul class="footer-links">
+                        <li><a href="404.html">OPD Consultations</a></li>
+                        <li><a href="404.html">IPD Ward Maps</a></li>
+                        <li><a href="404.html">Pharmacy Stocks</a></li>
+                        <li><a href="404.html">GST Billing & Claims</a></li>
+                        <li><a href="404.html">Laboratory (LIS)</a></li>
+                        <li><a href="404.html">EMR & E-Prescriptions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Product Info -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="404.html">Pricing Plans</a></li>
+                        <li><a href="404.html">ROI Calculator</a></li>
+                        <li><a href="404.html">Compliance Specs</a></li>
+                        <li><a href="404.html">Why STACKLY</a></li>
+                        <li><a href="404.html">FAQs</a></li>
+                        <li><a href="404.html">Live Demo</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact Support</h4>
+                    <ul class="footer-contacts">
+                        <li>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-.84a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <a href="tel:+919983346346">+91 9945012345</a>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <a href="mailto:support@stackly.com">support@stackly.com</a>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <span>Bangalore, India</span>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <span>Mon–Sat, 9 AM – 7 PM IST</span>
+                        </li>
+                    </ul>
+
+                    <a href="404.html" class="btn-wa-footer" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <span>© 2026 Stackly Technologies Pvt. Ltd. All rights reserved.</span>
+                    <span class="footer-made">Made with ❤️ in India</span>
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="404.html">Privacy Policy</a>
+                    <a href="404.html">Terms & Conditions</a>
+                    <a href="404.html">Security Policy</a>
+                    <a href="404.html">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================
+         13. MOBILE STICKY BAR
+         ====================================================== -->
+    <div class="sticky-mobile-bar">
+        <a href="404.html" class="btn btn-primary">Book Free Trial</a>
+        
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
